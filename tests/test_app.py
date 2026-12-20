@@ -245,7 +245,9 @@ def test_domain_resolution_isolated_and_single_store_fallback(app, client):
     response_unknown = client.get("/", base_url="http://unknown.test")
     assert b"A coat" in response_a.data and b"B dress" not in response_a.data
     assert b"B dress" in response_b.data and b"A coat" not in response_b.data
-    assert b"A coat" in response_unknown.data and b"B dress" not in response_unknown.data
+    # An unknown host must not be assigned an arbitrary tenant when multiple stores exist.
+    assert response_unknown.status_code == 404
+    assert b"A coat" not in response_unknown.data and b"B dress" not in response_unknown.data
     assert client.get("/catalogue", base_url="http://store-a.test").status_code == 404
 
 

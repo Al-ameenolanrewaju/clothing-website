@@ -52,11 +52,12 @@ db.session.add(shop)
 db.session.commit()
 ```
 
-The app automatically loads the first active business from the database on
-the Render URL and any hostname that is not explicitly mapped to a connected
-custom domain. You do not need to configure a store slug. Keep only one active
-business in the database for this single-shop setup. A connected custom domain
-can still point to the shop.
+The app resolves a connected custom domain first. For the Render URL and any
+unmapped hostname, configure `STORE_SLUG` (or `DEFAULT_STORE_SLUG`) to the
+intended active store. The fallback never picks an arbitrary tenant from a
+shared database, which prevents one shop's catalogue from appearing on another
+shop's hostname. Keep the configured store slug aligned with the business
+created during setup. A connected custom domain can still point to the shop.
 
 ## Configuration
 
